@@ -17,10 +17,6 @@
     <div class="container header-inner">
       <a class="wordmark" href="#home">Simón Restrepo</a>
 
-      <button class="menu-toggle" id="menu-toggle" type="button" aria-expanded="false" aria-controls="primary-nav">
-        Menu
-      </button>
-
       <nav class="primary-nav" id="primary-nav" aria-label="Main">
         <ul class="nav-list">
           <li><a href="#home">Home</a></li>
@@ -31,9 +27,10 @@
         </ul>
       </nav>
 
-      <button class="theme-toggle" id="theme-toggle" type="button" aria-pressed="false">
-        Dark mode
-      </button>
+      <div class="header-actions">
+        <button class="text-btn" id="theme-toggle" type="button" aria-pressed="false">Dark mode</button>
+        <button class="text-btn menu-toggle" id="menu-toggle" type="button" aria-expanded="false" aria-controls="primary-nav">Menu</button>
+      </div>
     </div>
   </header>
 
@@ -41,8 +38,8 @@
     <section class="hero" id="home" aria-labelledby="hero-title">
       <div class="container hero-grid">
         <div class="hero-copy">
-          <h1 id="hero-title">I design and build websites, brands and apps.</h1>
-          <p class="lead">I'm Simón, a web designer and developer in Miami. I run Streamline ©, a small studio that has shipped 17 projects since 2024.</p>
+          <h1 id="hero-title">Websites, brands and apps.</h1>
+          <p class="lead">I'm Simón, a web designer and developer in Miami. I run Streamline ©, a studio that has shipped 17 projects since 2024.</p>
           <div class="button-row">
             <a class="btn btn-primary" href="#projects">See my work</a>
             <a class="btn btn-secondary" href="#contact">Start a project</a>
@@ -55,117 +52,123 @@
     </section>
 
     <section class="section" id="about" aria-labelledby="about-title">
-      <div class="container about-grid">
+      <div class="container split">
         <h2 id="about-title">About me</h2>
-        <div class="about-copy">
-          <p>I started Streamline in September 2024 to build websites for service businesses: real estate agents, gyms, restaurants, artists and software teams. Each one is designed carefully and built to load fast.</p>
-          <p>I'm studying Information Technology (DevOps) at Florida International University as a U.S. Coast Guard Officer Trainee. Before that I spent four years on active duty in Seattle as a Boatswain's Mate, leading small boat crews.</p>
-          <p>I also co-founded Lumi, booking software for salons and studios. I work in English and Spanish.</p>
+        <div class="split-body">
+          <p class="big-text">I design and build websites for service businesses: real estate agents, gyms, restaurants, artists and software teams.</p>
+          <p>I started Streamline in September 2024. I'm studying Information Technology (DevOps) at Florida International University as a U.S. Coast Guard Officer Trainee, after four years on active duty in Seattle leading small boat crews. I also co-founded Lumi, booking software for salons and studios.</p>
           <dl class="facts">
             <div class="fact"><dt>Based in</dt><dd>Miami, Florida</dd></div>
             <div class="fact"><dt>Studying</dt><dd>BS in IT (DevOps), FIU</dd></div>
+            <div class="fact"><dt>Languages</dt><dd>English and Spanish</dd></div>
             <div class="fact"><dt>Studio</dt><dd><a href="https://www.streamline-sys.com/">streamline-sys.com</a></dd></div>
           </dl>
         </div>
       </div>
     </section>
 
-    <section class="section section-alt" id="skills" aria-labelledby="skills-title">
-      <div class="container">
+    <section class="section" id="skills" aria-labelledby="skills-title">
+      <div class="container split">
         <h2 id="skills-title">Skills</h2>
-        <p class="section-intro">What I use to take a project from first sketch to a live site.</p>
-
-        <div class="table-wrap" tabindex="0" role="region" aria-labelledby="skills-caption">
-          <table class="skills-table">
-            <caption id="skills-caption">Technical skills by area</caption>
-            <thead>
-              <tr>
-                <th scope="col">Area</th>
-                <th scope="col">Tools and techniques</th>
-                <th scope="col">Experience</th>
-              </tr>
-            </thead>
-            <tbody>
-              <tr>
-                <th scope="row">Front end</th>
-                <td>HTML5, CSS3, JavaScript, Flexbox, Grid, responsive design</td>
-                <td>Advanced</td>
-              </tr>
-              <tr>
-                <th scope="row">Frameworks</th>
-                <td>React, Next.js</td>
-                <td>Advanced</td>
-              </tr>
-              <tr>
-                <th scope="row">Design</th>
-                <td>UI design, brand identity, wireframes, logo design</td>
-                <td>Advanced</td>
-              </tr>
-              <tr>
-                <th scope="row">Accessibility and SEO</th>
-                <td>Semantic markup, keyboard support, metadata, Lighthouse</td>
-                <td>Intermediate</td>
-              </tr>
-              <tr>
-                <th scope="row">Deployment</th>
-                <td>Git, GitHub, GitHub Pages, Vercel, DNS and domains</td>
-                <td>Intermediate</td>
-              </tr>
-            </tbody>
-          </table>
+        <div class="split-body">
+          <div class="table-wrap" tabindex="0" role="region" aria-labelledby="skills-caption">
+            <table class="skills-table">
+              <caption id="skills-caption">Technical skills by area</caption>
+              <thead>
+                <tr>
+                  <th scope="col">Area</th>
+                  <th scope="col">Tools and techniques</th>
+                  <th scope="col">Level</th>
+                </tr>
+              </thead>
+              <tbody>
+                <tr>
+                  <th scope="row">Front end</th>
+                  <td>HTML5, CSS3, JavaScript, Flexbox, Grid</td>
+                  <td>Advanced</td>
+                </tr>
+                <tr>
+                  <th scope="row">Frameworks</th>
+                  <td>React, Next.js</td>
+                  <td>Advanced</td>
+                </tr>
+                <tr>
+                  <th scope="row">Design</th>
+                  <td>UI design, brand identity, wireframes</td>
+                  <td>Advanced</td>
+                </tr>
+                <tr>
+                  <th scope="row">Accessibility and SEO</th>
+                  <td>Semantic markup, keyboard support, Lighthouse</td>
+                  <td>Intermediate</td>
+                </tr>
+                <tr>
+                  <th scope="row">Deployment</th>
+                  <td>Git, GitHub Pages, Vercel, DNS</td>
+                  <td>Intermediate</td>
+                </tr>
+              </tbody>
+            </table>
+          </div>
         </div>
-
-        <h3 class="skills-subtitle">Strongest areas</h3>
-        <ul class="skill-list" id="skill-list"></ul>
       </div>
     </section>
 
     <section class="section" id="projects" aria-labelledby="projects-title">
       <div class="container">
-        <h2 id="projects-title">Projects</h2>
-        <p class="section-intro">Recent work from Streamline. Filter by type.</p>
-
-        <div class="filter-row" role="group" aria-label="Filter projects">
-          <button class="filter-btn is-active" type="button" data-filter="all" aria-pressed="true">All</button>
-          <button class="filter-btn" type="button" data-filter="Website" aria-pressed="false">Websites</button>
-          <button class="filter-btn" type="button" data-filter="Software" aria-pressed="false">Software</button>
+        <div class="projects-head">
+          <h2 id="projects-title">Projects</h2>
+          <div class="filter-row" role="group" aria-label="Filter projects">
+            <button class="filter-btn is-active" type="button" data-filter="all" aria-pressed="true">All</button>
+            <button class="filter-btn" type="button" data-filter="Website" aria-pressed="false">Websites</button>
+            <button class="filter-btn" type="button" data-filter="Software" aria-pressed="false">Software</button>
+          </div>
         </div>
-
         <p class="project-count" id="project-count" aria-live="polite"></p>
         <div class="project-grid" id="project-grid"></div>
       </div>
     </section>
 
-    <section class="section section-alt" id="contact" aria-labelledby="contact-title">
-      <div class="container contact-grid">
+    <section class="section" id="contact" aria-labelledby="contact-title">
+      <div class="container split">
         <div>
-          <h2 id="contact-title">Start a project</h2>
-          <p class="section-intro">Tell me about your business and what you need.</p>
+          <h2 id="contact-title">Contact</h2>
+          <p class="muted">Tell me about your business and what you need.</p>
         </div>
 
-        <form class="contact-form" id="contact-form" novalidate>
-          <div class="form-field">
-            <label for="name">Name</label>
-            <input type="text" id="name" name="name" autocomplete="name" required minlength="2" maxlength="60" aria-describedby="name-error">
-            <p class="error" id="name-error"></p>
+        <form class="contact-form split-body" id="contact-form" novalidate>
+          <div class="form-row">
+            <div class="form-field">
+              <label for="name">Name</label>
+              <input type="text" id="name" name="name" autocomplete="name" required minlength="2" maxlength="60" aria-describedby="name-error">
+              <p class="error" id="name-error"></p>
+            </div>
+
+            <div class="form-field">
+              <label for="email">Email</label>
+              <input type="email" id="email" name="email" autocomplete="email" required maxlength="100" pattern="[^@\s]+@[^@\s]+\.[A-Za-z]{2,}" aria-describedby="email-error">
+              <p class="error" id="email-error"></p>
+            </div>
           </div>
 
-          <div class="form-field">
-            <label for="email">Email</label>
-            <input type="email" id="email" name="email" autocomplete="email" required maxlength="100" pattern="[^@\s]+@[^@\s]+\.[A-Za-z]{2,}" aria-describedby="email-error">
-            <p class="error" id="email-error"></p>
-          </div>
+          <div class="form-row">
+            <div class="form-field">
+              <label for="service">What do you need?</label>
+              <select id="service" name="service" required aria-describedby="service-error">
+                <option value="">Choose one</option>
+                <option value="website">New website</option>
+                <option value="redesign">Website redesign</option>
+                <option value="brand">Brand identity</option>
+                <option value="app">Web app</option>
+              </select>
+              <p class="error" id="service-error"></p>
+            </div>
 
-          <div class="form-field">
-            <label for="service">What do you need?</label>
-            <select id="service" name="service" required aria-describedby="service-error">
-              <option value="">Choose one</option>
-              <option value="website">New website</option>
-              <option value="redesign">Website redesign</option>
-              <option value="brand">Brand identity</option>
-              <option value="app">Web app</option>
-            </select>
-            <p class="error" id="service-error"></p>
+            <div class="form-field">
+              <label for="start-date">Ideal start date</label>
+              <input type="date" id="start-date" name="start-date" aria-describedby="date-error">
+              <p class="error" id="date-error"></p>
+            </div>
           </div>
 
           <fieldset class="form-field">
@@ -177,12 +180,6 @@
             </div>
             <p class="error" id="budget-error"></p>
           </fieldset>
-
-          <div class="form-field">
-            <label for="start-date">Ideal start date</label>
-            <input type="date" id="start-date" name="start-date" aria-describedby="date-error">
-            <p class="error" id="date-error"></p>
-          </div>
 
           <div class="form-field">
             <label for="message">Message</label>

@@ -1,6 +1,6 @@
 // Simón Restrepo portfolio: navigation, theme, projects gallery and form validation.
 
-// ---------- Data: projects and skills as arrays of objects ----------
+// ---------- Data: projects as an array of objects ----------
 const projects = [
   {
     title: "Grayson Martello-Livingston",
@@ -40,13 +40,6 @@ const projects = [
   }
 ];
 
-const skills = [
-  { name: "Web design", level: "Advanced" },
-  { name: "Responsive layouts", level: "Advanced" },
-  { name: "Brand identity", level: "Advanced" },
-  { name: "JavaScript", level: "Intermediate" },
-  { name: "Accessibility", level: "Intermediate" }
-];
 
 const STORAGE_KEYS = {
   theme: "portfolio-theme",
@@ -144,18 +137,6 @@ themeToggle.addEventListener("click", function () {
   saveData(STORAGE_KEYS.theme, { theme: nextTheme, savedAt: new Date().toISOString() });
 });
 
-// ---------- Skills list ----------
-const skillList = document.getElementById("skill-list");
-
-function renderSkills(list) {
-  skillList.innerHTML = "";
-  for (let i = 0; i < list.length; i++) {
-    const item = document.createElement("li");
-    item.textContent = list[i].name + " (" + list[i].level + ")";
-    skillList.appendChild(item);
-  }
-}
-
 // ---------- Projects gallery ----------
 const projectGrid = document.getElementById("project-grid");
 const projectCount = document.getElementById("project-count");
@@ -165,19 +146,23 @@ function createProjectCard(project) {
   const card = document.createElement("article");
   card.className = "project-card";
 
+  const media = document.createElement("div");
+  media.className = "project-media";
+
   const image = document.createElement("img");
   image.src = project.image;
-  // Small screens and 4-column desktop cards get the 480px file; the browser picks.
+  // Small screens get the 480px file; the browser picks based on card width.
   image.srcset = project.image.replace(".jpg", "-480.jpg") + " 480w, " + project.image + " 720w";
-  image.sizes = "(min-width: 1100px) 25vw, (min-width: 768px) 50vw, 100vw";
+  image.sizes = "(min-width: 768px) 50vw, 100vw";
   image.alt = project.alt;
   image.width = 720;
-  image.height = 900;
+  image.height = 576;
   image.loading = "lazy";
   image.decoding = "async";
+  media.appendChild(image);
 
-  const body = document.createElement("div");
-  body.className = "project-body";
+  const titleRow = document.createElement("div");
+  titleRow.className = "project-title-row";
 
   const heading = document.createElement("h3");
   heading.textContent = project.title;
@@ -186,16 +171,21 @@ function createProjectCard(project) {
   meta.className = "project-meta";
   meta.textContent = project.type;
 
+  titleRow.append(heading, meta);
+
   const text = document.createElement("p");
   text.textContent = project.description;
 
   const link = document.createElement("a");
-  link.className = "btn btn-secondary";
+  link.className = "project-link";
   link.href = project.link;
-  link.textContent = "View " + project.title + " case study";
+  link.textContent = "View case study";
+  const hiddenName = document.createElement("span");
+  hiddenName.className = "visually-hidden";
+  hiddenName.textContent = " for " + project.title;
+  link.appendChild(hiddenName);
 
-  body.append(heading, meta, text, link);
-  card.append(image, body);
+  card.append(media, titleRow, text, link);
   return card;
 }
 
@@ -343,6 +333,5 @@ if (savedTheme) {
 const today = new Date().toISOString().slice(0, 10);
 document.getElementById("start-date").min = today;
 
-renderSkills(skills);
 renderProjects(allProjects);
 highlightNav();
