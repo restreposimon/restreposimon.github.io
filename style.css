@@ -26,6 +26,7 @@
   --paper-2: #eae5d8;
   --bone: #fbf9f4;
   --clay: #b5502a;
+  --clay-text: #9a4220;
   --error: #a3341a;
   --success: #3f5a2b;
 
@@ -43,6 +44,7 @@
 
 /* Dark theme, switched on by script.js */
 body.dark-mode {
+  --clay-text: #e9a183;
   --bg: #0b0b0b;
   --bg-alt: #161615;
   --surface: #1c1c1c;
@@ -115,7 +117,7 @@ a {
 }
 
 a:hover {
-  color: var(--clay);
+  color: var(--clay-text);
 }
 
 /* Visible keyboard focus everywhere */
@@ -250,7 +252,7 @@ a:hover {
 }
 
 .nav-list a.is-current {
-  color: var(--clay);
+  color: var(--clay-text);
 }
 
 /* ---------- Buttons ---------- */

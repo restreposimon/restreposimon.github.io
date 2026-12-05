@@ -167,6 +167,9 @@ function createProjectCard(project) {
 
   const image = document.createElement("img");
   image.src = project.image;
+  // Small screens and 4-column desktop cards get the 480px file; the browser picks.
+  image.srcset = project.image.replace(".jpg", "-480.jpg") + " 480w, " + project.image + " 720w";
+  image.sizes = "(min-width: 1100px) 25vw, (min-width: 768px) 50vw, 100vw";
   image.alt = project.alt;
   image.width = 720;
   image.height = 900;
