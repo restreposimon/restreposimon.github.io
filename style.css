@@ -1,0 +1,749 @@
+/* Simón Restrepo portfolio
+   Mobile-first: base styles target phones, min-width media queries enhance tablet and desktop.
+   Branding follows Streamline: warm paper surfaces, Geist type, square corners. */
+
+@font-face {
+  font-family: "Geist";
+  src: url("fonts/Geist-Medium.ttf") format("truetype");
+  font-weight: 500;
+  font-display: swap;
+}
+
+@font-face {
+  font-family: "Geist";
+  src: url("fonts/Geist-Black.ttf") format("truetype");
+  font-weight: 900;
+  font-display: swap;
+}
+
+/* ---------- Color and type tokens ---------- */
+:root {
+  --ink: #0b0b0b;
+  --graphite: #4a4a48;
+  --stone: #6f6e68;
+  --fog: #c9c6bd;
+  --paper: #f3efe6;
+  --paper-2: #eae5d8;
+  --bone: #fbf9f4;
+  --clay: #b5502a;
+  --error: #a3341a;
+  --success: #3f5a2b;
+
+  --bg: var(--paper);
+  --bg-alt: var(--paper-2);
+  --surface: var(--bone);
+  --text: var(--ink);
+  --text-2: var(--graphite);
+  --line: var(--fog);
+
+  --font: "Geist", -apple-system, BlinkMacSystemFont, "Helvetica Neue", Arial, sans-serif;
+  --space: 1rem;
+  --max-width: 1200px;
+}
+
+/* Dark theme, switched on by script.js */
+body.dark-mode {
+  --bg: #0b0b0b;
+  --bg-alt: #161615;
+  --surface: #1c1c1c;
+  --text: #f3efe6;
+  --text-2: #c9c6bd;
+  --line: #3a3a38;
+  --error: #f08a6a;
+  --success: #a9c48e;
+}
+
+/* ---------- Base (element selectors) ---------- */
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+}
+
+html {
+  scroll-behavior: smooth;
+  scroll-padding-top: 5rem;
+}
+
+body {
+  margin: 0;
+  font-family: var(--font);
+  font-weight: 500;
+  font-size: 1.0625rem;
+  line-height: 1.5;
+  letter-spacing: -0.01em;
+  color: var(--text);
+  background-color: var(--bg);
+  transition: background-color 0.2s ease, color 0.2s ease;
+}
+
+img {
+  display: block;
+  max-width: 100%;
+  height: auto;
+}
+
+h1,
+h2,
+h3 {
+  font-weight: 900;
+  letter-spacing: -0.04em;
+  line-height: 1.02;
+  margin: 0 0 var(--space);
+}
+
+h1 {
+  font-size: clamp(2.6rem, 9vw, 6rem);
+}
+
+h2 {
+  font-size: clamp(2.2rem, 7vw, 4.5rem);
+}
+
+h3 {
+  font-size: 1.5rem;
+  letter-spacing: -0.02em;
+}
+
+p {
+  margin: 0 0 var(--space);
+}
+
+a {
+  color: var(--text);
+  text-underline-offset: 0.2em;
+}
+
+a:hover {
+  color: var(--clay);
+}
+
+/* Visible keyboard focus everywhere */
+:focus-visible {
+  outline: 3px solid var(--clay);
+  outline-offset: 3px;
+}
+
+/* ---------- Layout helpers (class selectors) ---------- */
+.container {
+  width: 100%;
+  max-width: var(--max-width);
+  margin: 0 auto;
+  padding: 0 1.25rem;
+}
+
+.section {
+  padding: 4rem 0;
+  border-top: 1px solid var(--line);
+}
+
+.section-alt {
+  background-color: var(--bg-alt);
+}
+
+.section-intro,
+.lead {
+  color: var(--text-2);
+  max-width: 38rem;
+}
+
+.lead {
+  font-size: 1.25rem;
+}
+
+/* Skip link: hidden until focused */
+.skip-link {
+  position: absolute;
+  left: 1rem;
+  top: -4rem;
+  z-index: 100;
+  padding: 0.75rem 1rem;
+  background: var(--text);
+  color: var(--bg);
+}
+
+.skip-link:focus {
+  top: 1rem;
+}
+
+/* ---------- Header and navigation (Flexbox) ---------- */
+.site-header {
+  position: sticky;
+  top: 0;
+  z-index: 50;
+  background-color: var(--bg);
+  border-bottom: 1px solid var(--line);
+}
+
+.header-inner {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.5rem;
+  min-height: 4rem;
+}
+
+.wordmark {
+  font-weight: 900;
+  font-size: 1.1rem;
+  letter-spacing: -0.04em;
+  text-decoration: none;
+  white-space: nowrap;
+  margin-right: auto;
+}
+
+.theme-toggle {
+  order: 1;
+}
+
+.menu-toggle {
+  order: 2;
+}
+
+.menu-toggle,
+.theme-toggle {
+  min-height: 44px;
+  padding: 0.5rem 0.75rem;
+  font: inherit;
+  font-size: 0.95rem;
+  white-space: nowrap;
+  color: var(--text);
+  background: transparent;
+  border: 1px solid var(--text);
+  border-radius: 0;
+  cursor: pointer;
+}
+
+.menu-toggle:hover,
+.theme-toggle:hover {
+  background: var(--text);
+  color: var(--bg);
+}
+
+/* Mobile dropdown: closed by default, opened with .is-open */
+.primary-nav {
+  display: none;
+  order: 3;
+  width: 100%;
+  padding-bottom: 1rem;
+}
+
+.primary-nav.is-open {
+  display: block;
+}
+
+.nav-list {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: flex;
+  flex-direction: column;
+}
+
+.nav-list a {
+  display: block;
+  padding: 0.85rem 0;
+  font-size: 1.25rem;
+  text-decoration: none;
+  border-bottom: 1px solid var(--line);
+}
+
+.nav-list a.is-current {
+  color: var(--clay);
+}
+
+/* ---------- Buttons ---------- */
+.button-row {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.75rem;
+  margin-top: 1.5rem;
+}
+
+.btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-height: 48px;
+  padding: 0.75rem 1.5rem;
+  font: inherit;
+  text-decoration: none;
+  border: 1px solid var(--text);
+  border-radius: 0;
+  cursor: pointer;
+  transition: background-color 0.15s ease, color 0.15s ease;
+}
+
+.btn-primary {
+  background: var(--text);
+  color: var(--bg);
+}
+
+.btn-primary:hover {
+  background: var(--clay);
+  border-color: var(--clay);
+  color: #fff;
+}
+
+.btn-secondary {
+  background: transparent;
+  color: var(--text);
+}
+
+.btn-secondary:hover {
+  background: var(--text);
+  color: var(--bg);
+}
+
+/* ---------- Hero ---------- */
+.hero {
+  padding: 3rem 0 4rem;
+}
+
+.hero-grid {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: 2.5rem;
+  align-items: end;
+}
+
+.hero-photo {
+  margin: 0;
+  max-width: 420px;
+  background: #e5e5e5;
+  border: 1px solid var(--line);
+}
+
+/* ---------- About (ID selector example) ---------- */
+#about .about-grid {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: 1rem;
+}
+
+.about-copy {
+  max-width: 42rem;
+}
+
+.facts {
+  margin: 2rem 0 0;
+  border-top: 1px solid var(--line);
+}
+
+.fact {
+  display: flex;
+  justify-content: space-between;
+  gap: 1rem;
+  padding: 0.85rem 0;
+  border-bottom: 1px solid var(--line);
+}
+
+.fact dt {
+  color: var(--text-2);
+}
+
+.fact dd {
+  margin: 0;
+  text-align: right;
+}
+
+/* ---------- Skills table ---------- */
+.table-wrap {
+  overflow-x: auto;
+  margin: 2rem 0;
+  border: 1px solid var(--line);
+  background: var(--surface);
+}
+
+.skills-table {
+  width: 100%;
+  min-width: 520px;
+  border-collapse: collapse;
+}
+
+.skills-table caption {
+  text-align: left;
+  padding: 1rem;
+  color: var(--text-2);
+}
+
+.skills-table th,
+.skills-table td {
+  padding: 0.85rem 1rem;
+  text-align: left;
+  vertical-align: top;
+  border-top: 1px solid var(--line);
+}
+
+.skills-table thead th {
+  font-weight: 900;
+  letter-spacing: -0.02em;
+}
+
+.skills-subtitle {
+  margin-top: 2.5rem;
+}
+
+.skill-list {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.5rem;
+}
+
+.skill-list li {
+  padding: 0.4rem 0.9rem;
+  border: 1px solid var(--line);
+  background: var(--surface);
+}
+
+/* ---------- Projects (CSS Grid gallery) ---------- */
+.filter-row {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.5rem;
+  margin: 1.5rem 0 0.5rem;
+}
+
+.filter-btn {
+  min-height: 44px;
+  padding: 0.5rem 1.1rem;
+  font: inherit;
+  color: var(--text);
+  background: transparent;
+  border: 1px solid var(--line);
+  border-radius: 0;
+  cursor: pointer;
+}
+
+.filter-btn.is-active {
+  background: var(--text);
+  color: var(--bg);
+  border-color: var(--text);
+}
+
+.project-count {
+  color: var(--text-2);
+  font-size: 0.95rem;
+}
+
+.project-grid {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: 1.5rem;
+}
+
+.project-card {
+  display: flex;
+  flex-direction: column;
+  background: var(--surface);
+  border: 1px solid var(--line);
+  box-shadow: 0 1px 0 var(--line);
+  transition: transform 0.2s ease, box-shadow 0.2s ease;
+}
+
+.project-card:hover {
+  transform: translateY(-3px);
+  box-shadow: 0 12px 24px rgba(11, 11, 11, 0.08);
+}
+
+.project-card img {
+  width: 100%;
+  aspect-ratio: 4 / 5;
+  object-fit: cover;
+  background: var(--bg-alt);
+}
+
+.project-body {
+  padding: 1.25rem;
+  display: flex;
+  flex-direction: column;
+  gap: 0.5rem;
+  flex: 1;
+}
+
+.project-body h3 {
+  margin: 0;
+}
+
+.project-meta {
+  color: var(--text-2);
+  font-size: 0.95rem;
+  margin: 0;
+}
+
+.project-body .btn {
+  margin-top: auto;
+  align-self: flex-start;
+}
+
+/* ---------- Contact form ---------- */
+.contact-grid {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: 2rem;
+}
+
+.contact-form {
+  background: var(--surface);
+  border: 1px solid var(--line);
+  padding: 1.5rem;
+}
+
+.form-field {
+  margin: 0 0 1.25rem;
+  padding: 0;
+  border: 0;
+}
+
+.form-field > label,
+legend {
+  display: block;
+  margin-bottom: 0.4rem;
+  font-weight: 900;
+  letter-spacing: -0.02em;
+}
+
+input[type="text"],
+input[type="email"],
+input[type="date"],
+select,
+textarea {
+  width: 100%;
+  min-height: 48px;
+  padding: 0.7rem 0.85rem;
+  font: inherit;
+  color: var(--text);
+  background: var(--bg);
+  border: 1px solid var(--graphite);
+  border-radius: 0;
+}
+
+body.dark-mode input,
+body.dark-mode select,
+body.dark-mode textarea {
+  border-color: var(--text-2);
+  color-scheme: dark;
+}
+
+textarea {
+  resize: vertical;
+}
+
+.choice-row {
+  display: flex;
+  flex-direction: column;
+  gap: 0.25rem;
+}
+
+.choice {
+  display: flex;
+  align-items: center;
+  gap: 0.6rem;
+  min-height: 44px;
+  font-weight: 500;
+  cursor: pointer;
+}
+
+.choice input {
+  width: 1.25rem;
+  height: 1.25rem;
+  accent-color: var(--clay);
+}
+
+.hint {
+  margin: 0.35rem 0 0;
+  font-size: 0.9rem;
+  color: var(--text-2);
+}
+
+.error {
+  margin: 0.35rem 0 0;
+  font-size: 0.95rem;
+  color: var(--error);
+}
+
+.error:empty {
+  display: none;
+}
+
+/* Error state uses a thicker border AND a text message, never color alone */
+[aria-invalid="true"] {
+  border-width: 2px;
+  border-color: var(--error);
+}
+
+.form-status {
+  margin: 1rem 0 0;
+}
+
+.form-status.success {
+  color: var(--success);
+}
+
+.form-status.failure {
+  color: var(--error);
+}
+
+/* ---------- Footer ---------- */
+.site-footer {
+  padding: 3rem 0;
+  background: var(--ink);
+  color: var(--paper);
+}
+
+.site-footer a {
+  color: var(--paper);
+}
+
+.site-footer a:hover {
+  color: #e9a183;
+}
+
+.footer-inner {
+  display: flex;
+  flex-direction: column;
+  gap: 1rem;
+}
+
+.footer-mark {
+  font-weight: 900;
+  font-size: clamp(2.5rem, 10vw, 5rem);
+  letter-spacing: -0.04em;
+  line-height: 1;
+  margin: 0;
+}
+
+.footer-links {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: flex;
+  flex-wrap: wrap;
+  gap: 1.25rem;
+}
+
+.footer-links a {
+  display: inline-block;
+  padding: 0.5rem 0;
+}
+
+.footer-note {
+  color: #b9b6ad;
+  font-size: 0.95rem;
+  margin: 0;
+}
+
+/* ---------- Tablet: 768px and up ---------- */
+@media (min-width: 768px) {
+  .container {
+    padding: 0 2rem;
+  }
+
+  .section {
+    padding: 6rem 0;
+  }
+
+  /* Desktop-style horizontal nav replaces the dropdown */
+  .menu-toggle {
+    display: none;
+  }
+
+  .primary-nav,
+  .primary-nav.is-open {
+    display: block;
+    order: 0;
+    width: auto;
+    padding: 0;
+  }
+
+  .nav-list {
+    flex-direction: row;
+    gap: 1.5rem;
+  }
+
+  .nav-list a {
+    font-size: 1rem;
+    padding: 0.5rem 0;
+    border-bottom: 0;
+  }
+
+  .header-inner {
+    flex-wrap: nowrap;
+    gap: 1.5rem;
+  }
+
+  .wordmark {
+    font-size: 1.25rem;
+  }
+
+  .hero-grid {
+    grid-template-columns: 3fr 2fr;
+  }
+
+  .project-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+
+  .choice-row {
+    flex-direction: row;
+    flex-wrap: wrap;
+    gap: 0.25rem 1.5rem;
+  }
+
+  .footer-inner {
+    flex-direction: row;
+    flex-wrap: wrap;
+    align-items: flex-end;
+    justify-content: space-between;
+  }
+
+  .footer-note {
+    width: 100%;
+  }
+}
+
+/* ---------- Desktop: 1100px and up ---------- */
+@media (min-width: 1100px) {
+  .hero {
+    padding: 5rem 0 6rem;
+  }
+
+  #about .about-grid {
+    grid-template-columns: 1fr 2fr;
+    gap: 3rem;
+  }
+
+  .project-grid {
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+  }
+
+  .contact-grid {
+    grid-template-columns: 1fr 1.4fr;
+    gap: 4rem;
+  }
+
+  .contact-form {
+    padding: 2.5rem;
+  }
+}
+
+/* Respect users who prefer less motion */
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+
+  *,
+  *::before,
+  *::after {
+    transition: none !important;
+  }
+
+  .project-card:hover {
+    transform: none;
+  }
+}
