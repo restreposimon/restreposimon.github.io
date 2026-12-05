@@ -1,6 +1,6 @@
-// Simón Restrepo portfolio: navigation, theme, projects gallery and form validation.
+// Portfolio scripts
 
-// ---------- Data: projects as an array of objects ----------
+// Projects
 const projects = [
   {
     title: "Grayson Martello-Livingston",
@@ -46,18 +46,17 @@ const STORAGE_KEYS = {
   projects: "portfolio-projects"
 };
 
-// ---------- Reusable helpers ----------
+// Helpers
 
-// Saves any value to localStorage as a JSON string.
+// save to localStorage
 function saveData(key, value) {
   try {
     localStorage.setItem(key, JSON.stringify(value));
   } catch (error) {
-    // Storage can be blocked in private mode; the page still works without it.
   }
 }
 
-// Reads a JSON string from localStorage and turns it back into data.
+// load from localStorage
 function loadData(key, fallback) {
   try {
     const stored = localStorage.getItem(key);
@@ -67,7 +66,7 @@ function loadData(key, fallback) {
   }
 }
 
-// ---------- Mobile dropdown navigation ----------
+// Mobile dropdown navigation
 const menuToggle = document.getElementById("menu-toggle");
 const primaryNav = document.getElementById("primary-nav");
 const navLinks = document.querySelectorAll(".nav-list a");
@@ -83,14 +82,14 @@ menuToggle.addEventListener("click", function () {
   setMenu(!isOpen);
 });
 
-// Close the menu after choosing a link
+// close menu after clicking a link
 navLinks.forEach(function (link) {
   link.addEventListener("click", function () {
     setMenu(false);
   });
 });
 
-// Escape closes the menu and returns focus to the button
+// close menu with Escape
 document.addEventListener("keydown", function (event) {
   if (event.key === "Escape" && menuToggle.getAttribute("aria-expanded") === "true") {
     setMenu(false);
@@ -98,7 +97,7 @@ document.addEventListener("keydown", function (event) {
   }
 });
 
-// Highlight the nav link for the section currently on screen
+// highlight current section in nav
 const sections = document.querySelectorAll("main section[id]");
 
 function highlightNav() {
@@ -121,7 +120,7 @@ function highlightNav() {
 
 window.addEventListener("scroll", highlightNav, { passive: true });
 
-// ---------- Dark / light theme toggle ----------
+// Dark / light theme toggle
 const themeToggle = document.getElementById("theme-toggle");
 
 function applyTheme(theme) {
@@ -137,7 +136,7 @@ themeToggle.addEventListener("click", function () {
   saveData(STORAGE_KEYS.theme, { theme: nextTheme, savedAt: new Date().toISOString() });
 });
 
-// ---------- Projects gallery ----------
+// Projects gallery
 const projectGrid = document.getElementById("project-grid");
 const projectCount = document.getElementById("project-count");
 const filterButtons = document.querySelectorAll(".filter-btn");
@@ -151,7 +150,7 @@ function createProjectCard(project) {
 
   const image = document.createElement("img");
   image.src = project.image;
-  // Small screens get the 480px file; the browser picks based on card width.
+  // smaller image for phones
   image.srcset = project.image.replace(".jpg", "-480.jpg") + " 480w, " + project.image + " 720w";
   image.sizes = "(min-width: 768px) 50vw, 100vw";
   image.alt = project.alt;
@@ -219,7 +218,7 @@ filterButtons.forEach(function (button) {
   });
 });
 
-// ---------- Contact form validation ----------
+// Contact form validation
 const form = document.getElementById("contact-form");
 const formStatus = document.getElementById("form-status");
 const messageField = document.getElementById("message");
@@ -320,8 +319,8 @@ form.addEventListener("submit", function (event) {
   charCount.textContent = "0";
 });
 
-// ---------- Start up ----------
-// Round trip the project data through JSON so the gallery renders from parsed data.
+// Start up
+// save and load projects with JSON
 saveData(STORAGE_KEYS.projects, projects);
 const allProjects = loadData(STORAGE_KEYS.projects, projects);
 

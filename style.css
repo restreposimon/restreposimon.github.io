@@ -1,6 +1,4 @@
-/* Simón Restrepo portfolio
-   Mobile-first: base styles target phones, min-width media queries enhance tablet and desktop.
-   Branding follows Streamline: warm paper surfaces, Geist type, square corners, hairline rules. */
+/* Portfolio styles (mobile first) */
 
 @font-face {
   font-family: "Geist";
@@ -16,7 +14,7 @@
   font-display: swap;
 }
 
-/* ---------- Color and type tokens ---------- */
+/* Colors and fonts */
 :root {
   --ink: #0b0b0b;
   --graphite: #4a4a48;
@@ -38,7 +36,7 @@
   --header-height: 4rem;
 }
 
-/* Dark theme, switched on by script.js */
+/* Dark mode */
 body.dark-mode {
   --bg: #0b0b0b;
   --surface: #161615;
@@ -50,7 +48,7 @@ body.dark-mode {
   --success: #a9c48e;
 }
 
-/* ---------- Base (element selectors) ---------- */
+/* Base */
 *,
 *::before,
 *::after {
@@ -115,13 +113,13 @@ a:hover {
   color: var(--clay-text);
 }
 
-/* Visible keyboard focus everywhere */
+/* Focus */
 :focus-visible {
   outline: 3px solid var(--clay);
   outline-offset: 3px;
 }
 
-/* ---------- Helpers (class selectors) ---------- */
+/* Helpers */
 .container {
   width: 100%;
   max-width: 1240px;
@@ -162,7 +160,7 @@ a:hover {
   top: 1rem;
 }
 
-/* ---------- Header and navigation (Flexbox) ---------- */
+/* Header and nav */
 .site-header {
   position: sticky;
   top: 0;
@@ -194,7 +192,6 @@ a:hover {
   gap: 0.25rem;
 }
 
-/* Plain text buttons keep the header quiet */
 .text-btn {
   min-height: 44px;
   padding: 0 0.6rem;
@@ -217,7 +214,7 @@ a:hover {
   font-weight: 900;
 }
 
-/* Mobile dropdown: a panel that drops over the page instead of pushing it down */
+/* Mobile menu */
 .primary-nav {
   display: none;
   position: absolute;
@@ -260,7 +257,7 @@ a:hover {
   color: var(--clay-text);
 }
 
-/* ---------- Buttons ---------- */
+/* Buttons */
 .button-row {
   display: flex;
   flex-wrap: wrap;
@@ -302,7 +299,7 @@ a:hover {
   color: var(--bg);
 }
 
-/* ---------- Hero ---------- */
+/* Hero */
 .hero {
   padding: 2.5rem 0 4.5rem;
 }
@@ -337,14 +334,14 @@ a:hover {
   object-position: 45% 20%;
 }
 
-/* ---------- Split sections: heading left, content right ---------- */
+/* Split sections */
 .split {
   display: grid;
   grid-template-columns: 1fr;
   gap: 1.75rem;
 }
 
-/* Let grid children shrink so wide content (the table) scrolls inside its box */
+/* fixes overflow on small screens */
 .split > *,
 .hero-grid > *,
 .project-grid > * {
@@ -362,7 +359,6 @@ a:hover {
   margin-bottom: 1.5rem;
 }
 
-/* ID selector example */
 #about .split-body > p:not(.big-text) {
   color: var(--text-2);
   max-width: 40rem;
@@ -390,7 +386,7 @@ a:hover {
   text-align: right;
 }
 
-/* ---------- Skills table ---------- */
+/* Skills table */
 .table-wrap {
   overflow-x: auto;
 }
@@ -432,7 +428,7 @@ a:hover {
   white-space: nowrap;
 }
 
-/* ---------- Projects (CSS Grid gallery) ---------- */
+/* Projects */
 .projects-head {
   display: flex;
   flex-wrap: wrap;
@@ -528,7 +524,7 @@ a:hover {
   letter-spacing: -0.02em;
 }
 
-/* ---------- Contact form ---------- */
+/* Contact form */
 .contact-form {
   background: var(--surface);
   border: 1px solid var(--line);
@@ -616,7 +612,7 @@ textarea {
   display: none;
 }
 
-/* Error state uses a thicker border AND a text message, never color alone */
+/* Errors */
 [aria-invalid="true"] {
   border-width: 2px;
   border-color: var(--error);
@@ -634,7 +630,7 @@ textarea {
   color: var(--error);
 }
 
-/* ---------- Footer ---------- */
+/* Footer */
 .site-footer {
   padding: 3.5rem 0 2.5rem;
   background: var(--ink);
@@ -683,7 +679,7 @@ textarea {
   margin: 0;
 }
 
-/* ---------- Tablet: 768px and up ---------- */
+/* Tablet */
 @media (min-width: 768px) {
   .container {
     padding: 0 2.5rem;
@@ -693,7 +689,6 @@ textarea {
     padding: 6rem 0;
   }
 
-  /* Horizontal nav replaces the dropdown */
   .menu-toggle {
     display: none;
   }
@@ -762,7 +757,7 @@ textarea {
   }
 }
 
-/* ---------- Desktop: 1024px and up ---------- */
+/* Desktop */
 @media (min-width: 1024px) {
   .hero-grid {
     grid-template-columns: 1.4fr 1fr;
@@ -783,7 +778,7 @@ textarea {
   }
 }
 
-/* Respect users who prefer less motion */
+/* Reduced motion */
 @media (prefers-reduced-motion: reduce) {
   html {
     scroll-behavior: auto;
